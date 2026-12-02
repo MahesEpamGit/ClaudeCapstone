@@ -43,6 +43,6 @@ Open minor review items, which do not affect acceptance criteria (see `06_review
 - R-2: in `src/public/app.js`, a network failure on the list fetch leaves the stale list and empty-state element visible beneath the error message.
 - R-3: in `src/public/app.js`, `deleteRecipe` ignores failed or rejected DELETE responses, so failures are silent and the rejection is unhandled.
 
-Also: R-1 is listed as an open Minor item in the review report. The unverified items above should be checked manually before release.
+R-1 (generic 4xx handling in `src/app.js`) was fixed in Stage 7 and is covered by a test. The unverified items above should be checked manually before release.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
