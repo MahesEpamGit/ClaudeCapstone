@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Recipe Manager</h1>
+    <button type="button" id="add-btn">Add recipe</button>
+  </header>
+
+  <main>
+    <section id="list-view">
+      <div class="search-row">
+        <label for="search">Search recipes</label>
+        <input type="search" id="search" name="search" placeholder="Title or ingredient" maxlength="200" autocomplete="off">
+      </div>
+      <p id="empty" hidden></p>
+      <p id="list-error" class="error" role="alert" hidden></p>
+      <ul id="recipe-list" class="recipe-list"></ul>
+    </section>
+
+    <section id="detail-view" hidden>
+      <button type="button" id="detail-back">Back to list</button>
+      <h2 id="detail-title"></h2>
+      <p id="detail-time"></p>
+      <h3>Ingredients</h3>
+      <p id="detail-ingredients" class="pre"></p>
+      <h3>Instructions</h3>
+      <p id="detail-instructions" class="pre"></p>
+    </section>
+
+    <section id="form-view" hidden>
+      <h2 id="form-heading">Add recipe</h2>
+      <form id="recipe-form" novalidate>
+        <div class="field">
+          <label for="f-title">Title</label>
+          <input type="text" id="f-title" name="title" maxlength="200">
+          <p class="error" id="err-title" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-ingredients">Ingredients</label>
+          <textarea id="f-ingredients" name="ingredients" rows="5"></textarea>
+          <p class="error" id="err-ingredients" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-instructions">Instructions</label>
+          <textarea id="f-instructions" name="instructions" rows="6"></textarea>
+          <p class="error" id="err-instructions" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-prepTime">Prep time (minutes)</label>
+          <input type="number" id="f-prepTime" name="prepTime" min="0" step="1">
+          <p class="error" id="err-prepTime" aria-live="polite"></p>
+        </div>
+        <p class="error" id="err-form" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit" id="save-btn">Save</button>
+          <button type="button" id="cancel-btn">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
